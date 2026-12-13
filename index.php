@@ -25,7 +25,6 @@ include __DIR__ . '/includes/hero.php';
                 <a href="<?php echo $base; ?>index.php" class="aktif" aria-current="page">Semua PS</a>
                 <a href="<?php echo $base; ?>ps4.php">PS 4</a>
                 <a href="<?php echo $base; ?>ps5.php">PS 5</a>
-                <a href="#katalog-game">Koleksi Game</a>
             </nav>
         </section>
 

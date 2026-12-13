@@ -1,0 +1,10 @@
+{
+  "name": "PBL/BOOKS-PS",
+  "description": "Aplikasi Sistem Booking PS",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*"
+  }
+}
