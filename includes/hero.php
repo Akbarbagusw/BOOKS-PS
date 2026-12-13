@@ -12,7 +12,7 @@
                     <img class="ikon" src="<?php echo $base; ?>assets/img/lokasi.svg" alt="" width="16" height="16">
                 </span>
                 <div>
-                    <p class="alamat-jalan">Ruko Permata Jingga Jl. Puncak Borobudur Kav.19</p>
+                    <p class="alamat-jalan">Ruko Permata Jingga / Jl. Puncak Borobudur Kav.19</p>
                     <p class="alamat-jam">Buka 24 Jam Setiap Hari</p>
                 </div>
             </div>
