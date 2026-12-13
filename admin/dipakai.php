@@ -98,7 +98,6 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
                             <?php if ($mendesak): ?><span class="adm-titik-merah" aria-hidden="true"></span><?php endif; ?>
                             Sisa <?php echo format_sisa($d['sisa_menit']); ?>
                         </span>
-                        <span class="adm-kartu-stik">Meja #<?php echo str_pad($d['nomor'], 2, '0', STR_PAD_LEFT); ?></span>
                     </div>
                 </div>
                 <a class="adm-btn-booking" href="kelola.php?kode=<?php echo urlencode($d['kode']); ?>" aria-label="Kelola <?php echo $nama; ?>">
