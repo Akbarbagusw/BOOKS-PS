@@ -113,7 +113,7 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
             </span>
             <div class="adm-okupansi-isi">
-                <h2>Total Okupansi: <?php echo $jumlah_semua; ?>/<?php echo $total_bilik; ?></h2>
+                <h2>Total yang dipakai: <?php echo $jumlah_semua; ?>/<?php echo $total_bilik; ?></h2>
                 <p><?php echo $siap; ?> Bilik Siap Disewakan</p>
             </div>
             <div class="adm-okupansi-bar">
