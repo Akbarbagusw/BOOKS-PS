@@ -205,3 +205,53 @@ function ambilSesiHariIni(PDO $pdo): array {
     }
     return $hasil;
 }
+
+function validasiRentangTanggal($dari, $sampai): ?string {
+    $cek = static function ($tanggal): bool {
+        if (!is_string($tanggal)) return false;
+        $hasil = DateTimeImmutable::createFromFormat('!Y-m-d', $tanggal);
+        return $hasil !== false && $hasil->format('Y-m-d') === $tanggal;
+    };
+    if (!$cek($dari) || !$cek($sampai)) {
+        return 'Tanggal tidak valid. Pilih tanggal awal dan akhir yang benar.';
+    }
+    if ($dari > $sampai) {
+        return 'Tanggal awal tidak boleh melewati tanggal akhir.';
+    }
+    return null;
+}
+
+function ambilRekapPeriode(PDO $pdo, string $dari, string $sampai): array {
+    $st = $pdo->prepare(
+        "SELECT COUNT(*)::INTEGER AS total,
+                COUNT(*) FILTER (WHERE status = 'booked')::INTEGER AS booked,
+                COUNT(*) FILTER (WHERE status = 'completed')::INTEGER AS completed,
+                COUNT(*) FILTER (WHERE status = 'cancelled')::INTEGER AS cancelled,
+                COALESCE(SUM(total_price) FILTER (WHERE status = 'completed'), 0)::BIGINT AS pendapatan
+         FROM bookings
+         WHERE booking_date BETWEEN CAST(:dari AS DATE) AND CAST(:sampai AS DATE)"
+    );
+    $st->execute([':dari' => $dari, ':sampai' => $sampai]);
+    $ringkasan = $st->fetch() ?: ['total' => 0, 'booked' => 0, 'completed' => 0, 'cancelled' => 0, 'pendapatan' => 0];
+
+    $st = $pdo->prepare(
+        "SELECT tanggal::DATE AS tanggal,
+                COUNT(b.id)::INTEGER AS total,
+                COUNT(b.id) FILTER (WHERE b.status = 'booked')::INTEGER AS booked,
+                COUNT(b.id) FILTER (WHERE b.status = 'completed')::INTEGER AS completed,
+                COUNT(b.id) FILTER (WHERE b.status = 'cancelled')::INTEGER AS cancelled,
+                COALESCE(SUM(b.total_price) FILTER (WHERE b.status = 'completed'), 0)::BIGINT AS pendapatan
+         FROM generate_series(
+             CAST(:dari AS DATE),
+             CAST(:sampai AS DATE),
+             INTERVAL '1 day'
+         ) AS kalender(tanggal)
+         LEFT JOIN bookings b ON b.booking_date = kalender.tanggal::DATE
+         GROUP BY kalender.tanggal
+         ORDER BY kalender.tanggal DESC"
+    );
+    $st->execute([':dari' => $dari, ':sampai' => $sampai]);
+    $rekapHarian = $st->fetchAll();
+
+    return [$ringkasan, $rekapHarian];
+}

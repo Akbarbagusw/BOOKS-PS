@@ -7,51 +7,12 @@ require_once __DIR__ . '/../includes/fungsi.php';
 $hariIni = date('Y-m-d');
 $dari = is_string($_GET['dari'] ?? null) ? $_GET['dari'] : $hariIni;
 $sampai = is_string($_GET['sampai'] ?? null) ? $_GET['sampai'] : $hariIni;
-$formatTanggal = static function ($tanggal): bool {
-    if (!is_string($tanggal)) return false;
-    $hasil = DateTimeImmutable::createFromFormat('!Y-m-d', $tanggal);
-    return $hasil !== false && $hasil->format('Y-m-d') === $tanggal;
-};
-$error = null;
+$error = validasiRentangTanggal($dari, $sampai);
 $ringkasan = ['total' => 0, 'booked' => 0, 'completed' => 0, 'cancelled' => 0, 'pendapatan' => 0];
 $rekapHarian = [];
 
-if (!$formatTanggal($dari) || !$formatTanggal($sampai)) {
-    $error = 'Tanggal tidak valid. Pilih tanggal awal dan akhir yang benar.';
-} elseif ($dari > $sampai) {
-    $error = 'Tanggal awal tidak boleh melewati tanggal akhir.';
-} else {
-    $pdo = db();
-    $st = $pdo->prepare(
-        "SELECT COUNT(*)::INTEGER AS total,
-                COUNT(*) FILTER (WHERE status = 'booked')::INTEGER AS booked,
-                COUNT(*) FILTER (WHERE status = 'completed')::INTEGER AS completed,
-                COUNT(*) FILTER (WHERE status = 'cancelled')::INTEGER AS cancelled,
-                COALESCE(SUM(total_price) FILTER (WHERE status = 'completed'), 0)::BIGINT AS pendapatan
-         FROM bookings
-         WHERE booking_date BETWEEN CAST(:dari AS DATE) AND CAST(:sampai AS DATE)"
-    );
-    $st->execute([':dari' => $dari, ':sampai' => $sampai]);
-    $ringkasan = $st->fetch();
-
-    $st = $pdo->prepare(
-        "SELECT tanggal::DATE AS tanggal,
-                COUNT(b.id)::INTEGER AS total,
-                COUNT(b.id) FILTER (WHERE b.status = 'booked')::INTEGER AS booked,
-                COUNT(b.id) FILTER (WHERE b.status = 'completed')::INTEGER AS completed,
-                COUNT(b.id) FILTER (WHERE b.status = 'cancelled')::INTEGER AS cancelled,
-                COALESCE(SUM(b.total_price) FILTER (WHERE b.status = 'completed'), 0)::BIGINT AS pendapatan
-         FROM generate_series(
-             CAST(:dari AS DATE),
-             CAST(:sampai AS DATE),
-             INTERVAL '1 day'
-         ) AS kalender(tanggal)
-         LEFT JOIN bookings b ON b.booking_date = kalender.tanggal::DATE
-         GROUP BY kalender.tanggal
-         ORDER BY kalender.tanggal DESC"
-    );
-    $st->execute([':dari' => $dari, ':sampai' => $sampai]);
-    $rekapHarian = $st->fetchAll();
+if ($error === null) {
+    [$ringkasan, $rekapHarian] = ambilRekapPeriode(db(), $dari, $sampai);
 }
 
 $page_title = 'Rekap Data';
@@ -75,7 +36,13 @@ include __DIR__ . '/../includes/admin-header.php';
                 <label for="rekap-sampai">Sampai tanggal</label>
                 <input id="rekap-sampai" type="date" name="sampai" value="<?php echo h($sampai); ?>" required>
             </div>
-            <button type="submit" class="adm-btn-booking">Tampilkan Rekap</button>
+            <div class="adm-rekap-aksi">
+                <button type="submit" class="adm-btn-booking">Tampilkan Rekap</button>
+                <button type="submit" class="adm-btn-pdf" formaction="rekap_pdf.php" formtarget="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                    Ekspor PDF
+                </button>
+            </div>
         </form>
 
         <?php if ($error): ?>
