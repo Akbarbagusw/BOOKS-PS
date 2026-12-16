@@ -38,8 +38,6 @@ function format_sisa($menit) {
 }
 
 $jumlah_semua = count($dipakai);
-$jumlah_ps4   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps4'));
-$jumlah_ps5   = count(array_filter($dipakai, fn($d) => $d['konsol'] === 'ps5'));
 $siap         = $total_bilik - $jumlah_semua;
 $persen       = $total_bilik > 0 ? round($jumlah_semua / $total_bilik * 100) : 0;
 
@@ -65,11 +63,11 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
         <?php if ($info): ?><div class="adm-notif-ok" role="status"><?php echo htmlspecialchars($info); ?></div><?php endif; ?>
         <?php if ($error): ?><div class="kotak-error" role="alert"><?php echo htmlspecialchars($error); ?></div><?php endif; ?>
 
-        <!-- ===== Filter konsol (dengan jumlah) ===== -->
+        <!-- ===== Filter konsol ===== -->
         <nav class="adm-filter" aria-label="Filter konsol">
-            <button type="button" class="aktif" data-filter="semua">Semua PS <span class="adm-jml"><?php echo $jumlah_semua; ?></span></button>
-            <button type="button" data-filter="ps4">PS 4 <span class="adm-jml"><?php echo $jumlah_ps4; ?></span></button>
-            <button type="button" data-filter="ps5">PS 5 <span class="adm-jml"><?php echo $jumlah_ps5; ?></span></button>
+            <button type="button" class="aktif" data-filter="semua">Semua PS</button>
+            <button type="button" data-filter="ps4">PS 4</button>
+            <button type="button" data-filter="ps5">PS 5</button>
         </nav>
 
         <!-- ===== Daftar bilik terpakai ===== -->
