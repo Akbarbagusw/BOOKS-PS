@@ -103,7 +103,6 @@ $error = $pesan_error[$_GET['error'] ?? ''] ?? null;
                         <p class="adm-kartu-status"><span class="adm-titik" aria-hidden="true"></span>Siap untuk digunakan<?php if ($b['berikut'] !== ''): ?> · booking <?php echo $b['berikut']; ?><?php endif; ?></p>
                     </div>
                     <div class="adm-kartu-kanan">
-                        <span class="adm-kartu-stik"><?php echo htmlspecialchars($b['stik']); ?> x<?php echo $b['jumlah']; ?></span>
                         <span class="adm-kartu-tarif">Rp <?php echo $b['tarif'] / 1000; ?>k</span>
                     </div>
                 </div>

@@ -3,7 +3,7 @@
    Memakai variabel warna dari style.css. Semua kelas berawalan "adm-".
    ===================================================================== */
 
-.adm { padding-bottom: 5rem; }   /* ruang agar isi tidak tertutup nav bawah */
+.adm { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }   /* ruang agar isi tidak tertutup nav bawah */
 [hidden] { display: none !important; }
 
 /* ---------- Header ---------- */
@@ -59,9 +59,9 @@
 .adm-filter button.aktif { background: var(--biru); color: #fff; }
 
 /* ---------- Ringkasan ---------- */
-.adm-ringkas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
+.adm-ringkas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-bottom: 1rem; }
 .adm-ringkas-item {
-    display: flex; align-items: center; gap: 0.7rem;
+    display: flex; align-items: center; gap: 0.7rem; min-width: 0;
     padding: 0.7rem 0.8rem; border-radius: var(--radius-kecil); background: var(--biru-muda);
 }
 .adm-ringkas-ikon {
@@ -109,6 +109,7 @@
 
 .adm-btn-booking {
     display: flex; justify-content: center; align-items: center; gap: 0.4rem;
+    min-height: 44px;
     margin-top: 0.6rem; padding: 0.8rem; border-radius: var(--radius-kecil);
     background: var(--biru); color: #fff;
     font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em;
@@ -160,7 +161,7 @@
     font-size: 0.72rem; font-weight: 700;
 }
 
-.adm-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1rem; }
+.adm-statistik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
 .adm-stat {
     padding: 0.6rem 0.4rem; text-align: center;
     border-radius: var(--radius-kecil); background: var(--kartu); box-shadow: var(--bayangan);
@@ -446,6 +447,7 @@ body.adm-tersedia {
 .adm-tersedia .adm-kartu-status { color: var(--t-hijau); }
 .adm-tersedia .adm-titik { background: var(--t-hijau); }
 .adm-tersedia .adm-kartu-stik { font-size: 0.68rem; }
+.adm-tersedia .adm-kartu-kanan { flex-shrink: 0; align-self: flex-start; }
 .adm-tersedia .adm-kartu-tarif {
     padding: 0.25rem 0.7rem;
     background: #eaf0ff;
@@ -514,12 +516,13 @@ body.adm-tersedia {
 }
 .adm-tersedia .adm-input-nama {
     width: 100%;
-    padding: 0.8rem 1rem;
+    min-height: 44px;
+    padding: 0.75rem 1rem;
     border: 1px solid #e4e8f5;
     border-radius: 12px;
     background: #f8f9fe;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--teks);
 }
 .adm-tersedia .adm-input-nama::placeholder { color: #9aa1b5; }
@@ -536,6 +539,7 @@ body.adm-tersedia {
 }
 .adm-tersedia .adm-pilih-durasi {
     width: 100%;
+    min-height: 44px;
     padding: 0.7rem 2rem 0.7rem 0.8rem;
     border: 1px solid #e4e8f5;
     border-radius: 12px;
@@ -543,7 +547,7 @@ body.adm-tersedia {
     -webkit-appearance: none;
     appearance: none;
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--teks);
 }
@@ -553,6 +557,7 @@ body.adm-tersedia {
     box-shadow: 0 0 0 3px rgba(58, 99, 224, 0.15);
 }
 .adm-tersedia .adm-btn-mulai {
+    min-height: 44px;
     padding: 0.75rem;
     border: 0;
     border-radius: 12px;
@@ -841,12 +846,14 @@ body.adm-home {
 .adm-room-form textarea,
 .adm-search-form input {
     width: 100%;
+    min-height: 44px;
     padding: 0.75rem;
     border: 1px solid #d9deee;
     border-radius: 10px;
     background: #fff;
     color: var(--teks);
     font: inherit;
+    font-size: 1rem;
 }
 .adm-room-form textarea { resize: vertical; }
 .adm-room-game-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -1170,6 +1177,7 @@ body.adm-cari {
         flex-wrap: wrap;
         align-items: center;
         justify-items: start;
+        min-width: 0;
         margin-left: 3.65rem;
         text-align: left;
     }
@@ -1756,6 +1764,7 @@ body.adm-dipesan {
     justify-content: center;
     gap: 0.15rem;
     min-width: 0;
+    min-height: 44px;
     padding: 0.35rem 0.1rem;
     border: 1px solid transparent;
     border-radius: 12px;
@@ -1785,6 +1794,8 @@ body.adm-dipesan {
 @media (max-width: 379px) {
     .adm .adm-nav-isi { gap: 0.05rem; padding-right: 0.35rem; padding-left: 0.35rem; }
     .adm .adm-nav-item { font-size: 0.62rem; }
+    .adm-tersedia .adm-ringkas { grid-template-columns: 1fr; }
+    .adm-kelola .adm-kelola-rincian { grid-template-columns: 1fr; }
 }
 @media (min-width: 640px) {
     .adm .adm-nav-isi { gap: 0.6rem; padding: 0.5rem 1rem; }
